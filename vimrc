@@ -9,18 +9,29 @@ endif
 
 " Plugins {{{1
 " =======
+" Use my local copy of a plugin if there is one, so that edits take effect 
+" immediately.  Otherwise, install the plugin from GitHub.
+function! s:PlugLocal(name)
+  let l:path = expand('~/hacking/projects/' . a:name)
+  if isdirectory(l:path)
+    Plug l:path
+  else
+    Plug 'kalekundert/' . a:name
+  endif
+endfunction
+
 call plug#begin()
 
 " Personal
-Plug '~/hacking/projects/vim-coiled-snake-heavy-duty'
-Plug '~/hacking/projects/vim-python-tweaks'
-Plug '~/hacking/projects/vim-nestedtext'
-Plug '~/hacking/projects/vim-cpp-fold'
-Plug '~/hacking/projects/vim-rst-fold'
-Plug '~/hacking/projects/vim-toml-fold'
-Plug '~/hacking/projects/vim-prima-facie'
-Plug '~/hacking/projects/vim-colo-hardcopy'
-Plug '~/hacking/projects/vim-solarized8-kbk'
+call s:PlugLocal('vim-coiled-snake-heavy-duty')
+call s:PlugLocal('vim-python-tweaks')
+call s:PlugLocal('vim-nestedtext')
+call s:PlugLocal('vim-cpp-fold')
+call s:PlugLocal('vim-rst-fold')
+call s:PlugLocal('vim-toml-fold')
+call s:PlugLocal('vim-prima-facie')
+call s:PlugLocal('vim-colo-hardcopy')
+call s:PlugLocal('vim-solarized8-kbk')
 
 " Essential
 Plug 'vim-scripts/FSwitch'
