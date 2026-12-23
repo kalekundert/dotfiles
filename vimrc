@@ -12,7 +12,7 @@ endif
 call plug#begin()
 
 " Personal
-Plug '~/hacking/projects/vim-coiled-snake'
+Plug '~/hacking/projects/vim-coiled-snake-heavy-duty'
 Plug '~/hacking/projects/vim-python-tweaks'
 Plug '~/hacking/projects/vim-nestedtext'
 Plug '~/hacking/projects/vim-cpp-fold'
