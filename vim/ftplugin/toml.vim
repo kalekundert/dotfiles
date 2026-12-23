@@ -1,7 +1,7 @@
 " Use the structure of the markup to create folds.
-set foldmethod=expr
-set foldexpr=TomlFoldExpressionCaller()
-set foldtext=TomlFoldTextCaller()
+setlocal foldmethod=expr
+setlocal foldexpr=TomlFoldExpressionCaller()
+setlocal foldtext=TomlFoldTextCaller()
 
 function! TomlFoldExpression(lnum)  " {{{1
 

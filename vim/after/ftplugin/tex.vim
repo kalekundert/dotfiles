@@ -1,11 +1,11 @@
-set wrap
-set linebreak
-set breakindent
-set textwidth=0
-set wrapmargin=0
-set fo=roj
-set comments=b:%,b:%¶,b:%§,
-set spell
+setlocal wrap
+setlocal linebreak
+setlocal breakindent
+setlocal textwidth=0
+setlocal wrapmargin=0
+setlocal fo=roj
+setlocal comments=b:%,b:%¶,b:%§,
+setlocal spell
 
 "Hard-wrap options
 "set tabstop=2
@@ -13,20 +13,20 @@ set spell
 "set shiftwidth=2
 "set formatoptions+=a
 
-noremap j gj
-noremap k gk
-noremap 0 g0
-noremap $ g$
-noremap ^ g^
-onoremap <silent> j gj
-onoremap <silent> k gk
+noremap <buffer> j gj
+noremap <buffer> k gk
+noremap <buffer> 0 g0
+noremap <buffer> $ g$
+noremap <buffer> ^ g^
+onoremap <buffer> <silent> j gj
+onoremap <buffer> <silent> k gk
 
-map K <Nop>
+map <buffer> K <Nop>
 
 " Use the structure of the document to create folds.
-set foldmethod=expr
-set foldexpr=TexFoldExpressionCaller()
-set foldtext=TexFoldTextCaller()
+setlocal foldmethod=expr
+setlocal foldexpr=TexFoldExpressionCaller()
+setlocal foldtext=TexFoldTextCaller()
 
 function! TexFoldExpression(lnum)
     let line = getline(a:lnum)

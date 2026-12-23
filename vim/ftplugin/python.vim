@@ -1,7 +1,7 @@
 " Enable spell checking:
-set spell
-set spellcapcheck=""
+setlocal spell
+setlocal spellcapcheck=""
 
 " Change the auto-formatting options:
-set formatoptions+=a
-set formatoptions-=t
+setlocal formatoptions+=a
+setlocal formatoptions-=t

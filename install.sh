@@ -17,6 +17,7 @@ ln -sf $SRC/vim/after ~/.vim
 ln -sf $SRC/vim/colors ~/.vim
 ln -sf $SRC/vim/ftplugin ~/.vim
 ln -sf $SRC/vim/indent ~/.vim
+ln -sf $SRC/vim/plugin ~/.vim
 ln -sf $SRC/vimrc ~/.vimrc
 ln -sf $SRC/vim/spell/en.utf-8.add ~/.vim/spell
 ln -sf $SRC/vim/syntax ~/.vim

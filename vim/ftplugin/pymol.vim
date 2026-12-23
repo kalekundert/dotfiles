@@ -1,3 +1,3 @@
-set nowrap
-set nospell
-set formatoptions-=t
+setlocal nowrap
+setlocal nospell
+setlocal formatoptions-=t

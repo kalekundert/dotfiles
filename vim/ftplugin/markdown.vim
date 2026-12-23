@@ -1,8 +1,8 @@
 " Enable sophisticated test editing.
-set spell
-set list
-set wrap
+setlocal spell
+setlocal list
+setlocal wrap
 set nojoinspaces
 
-set formatoptions+=a
+setlocal formatoptions+=a
 "set textwidth=0

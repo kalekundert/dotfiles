@@ -1,17 +1,17 @@
 " Enable spell checking.
-set spell
+setlocal spell
 
 " Turn on automatic formatting.
-set formatoptions+=a
+setlocal formatoptions+=a
 
 " Define abbreviations for two key strings.
 abbreviate === ===============================================================================
 abbreviate --- -------------------------------------------------------------------------------
 
 " Use the structure of the file to create folds.
-set foldmethod=expr
-set foldexpr=LiteratureFoldExpressionCaller()
-set foldtext=LiteratureFoldTextCaller()
+setlocal foldmethod=expr
+setlocal foldexpr=LiteratureFoldExpressionCaller()
+setlocal foldtext=LiteratureFoldTextCaller()
 
 function! LiteratureFoldExpression(lnum)    " {{{1
 

@@ -1,5 +1,5 @@
 " Enable spell checking
-set spell
+setlocal spell
 
 " Change the autoformatting options
-set formatoptions-=t
+setlocal formatoptions-=t

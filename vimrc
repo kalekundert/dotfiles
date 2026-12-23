@@ -1,5 +1,18 @@
+" Where to put new settings (use the first rule that applies):
+"
+" - Only affects one type of file: `after/ftplugin/<type>.vim`
+" - More than a few lines long, e.g. a function: `plugin/<feature>.vim`
+" - Configures a third-party plugin: below its `Plug` line in this file
+" - Key mappings: `after/plugin/map.vim`
+" - Anything else: whichever section of this file describes it best
+"
+" To try something out, put it in `plugin/scratch.vim`, which git ignores.
+
 " Plugins {{{1
 " =======
+" Third-party plugins, and those of my own that are meant for others to use.  
+" Each is followed by any options that configure it.
+
 " Use my local copy of a plugin if there is one, so that edits take effect 
 " immediately.  Otherwise, install the plugin from GitHub.
 function! s:PlugLocal(name)
@@ -13,250 +26,187 @@ endfunction
 
 call plug#begin()
 
-" Personal
-call s:PlugLocal('vim-coiled-snake-heavy-duty')
-call s:PlugLocal('vim-nestedtext')
-call s:PlugLocal('vim-prima-facie')
-
-" Essential
+" Files and navigation {{{2
 Plug 'vim-scripts/FSwitch'
-Plug 'vim-scripts/cmdalias.vim'
-Plug 'Konfekt/FastFold'
 Plug 'aperezdc/vim-template'
+  let g:templates_directory = split(&runtimepath, ',')[0] . '/templates'
+  let g:templates_global_name_prefix = 'template'
+Plug 'gioele/vim-autoswap'
+  set title titlestring=
 Plug 'jamessan/vim-gnupg'
-Plug 'markonm/traces.vim'
-Plug 'tpope/vim-commentary'
-
-" Seem nice, but still getting used to.
-Plug 'tpope/vim-abolish'
-Plug 'tpope/vim-characterize'
+Plug 'ReekenX/vim-rename2'
 Plug 'tpope/vim-fugitive'
+
+" Editing {{{2
+Plug 'chrisbra/matchit'
+Plug 'michaeljsmith/vim-indent-object'
+Plug 'tommcdo/vim-lion'
+Plug 'tpope/vim-abolish'
+Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-repeat'
-Plug 'tpope/vim-scriptease'
 Plug 'tpope/vim-speeddating'
 Plug 'tpope/vim-surround'
+  " Use a backtick to put a selection inside an ReST inline pre-formatted tag.
+  let g:surround_96 = "`\r`"
 Plug 'tpope/vim-unimpaired'
-Plug 'ctrlpvim/ctrlp.vim'
-Plug 'scrooloose/nerdtree'
-Plug 'tommcdo/vim-lion'
-Plug 'michaeljsmith/vim-indent-object'
 Plug 'vim-scripts/VisIncr'
-Plug 'ReekenX/vim-rename2'
-Plug 'chrisbra/matchit'
-Plug 'gioele/vim-autoswap'
 
-"" Language-specific plugins
+" Searching and replacing {{{2
+Plug 'markonm/traces.vim'
+
+" Folding {{{2
+call s:PlugLocal('vim-coiled-snake-heavy-duty')
+Plug 'Konfekt/FastFold'
+  let g:fastfold_minlines = 0
+
+" Specific file types {{{2
+call s:PlugLocal('vim-nestedtext')
+  let g:nestedtext_folding = 1
+call s:PlugLocal('vim-prima-facie')
+Plug 'cespare/vim-toml'
+Plug 'hail2u/vim-css3-syntax'
+Plug 'JamshedVesuna/vim-markdown-preview'
+  let vim_markdown_preview_github=1
+Plug 'lepture/vim-jinja'
+Plug 'lervag/vimtex'
+Plug 'lifepillar/vim-colortemplate'
+Plug 'LukeGoodsell/nextflow-vim'
+Plug 'pangloss/vim-javascript', {'for': ['javascript', 'javascript.jsx']}
+  let g:javascript_plugin_jsdoc = 1
+Plug 'psf/black', {'branch': 'stable'}
+Plug 'rust-lang/rust.vim'
+  let g:rust_fold = 2
+Plug 'tpope/vim-markdown'
+  let g:markdown_folding = 1
+
 " 2024/05/14: I commented out everything having to do with vim-lsp, because it 
 " was causing a weird warning I couldn't understand or fix.
 " Plug 'prabirshrestha/vim-lsp'
 " Plug 'mattn/vim-lsp-settings'
 
-Plug 'hail2u/vim-css3-syntax'
-Plug 'cespare/vim-toml'
-Plug 'rust-lang/rust.vim'
-Plug 'tpope/vim-markdown'
-Plug 'pangloss/vim-javascript', {'for': ['javascript', 'javascript.jsx']}
-Plug 'lepture/vim-jinja'
-Plug 'JamshedVesuna/vim-markdown-preview'
-Plug 'lervag/vimtex'
-Plug 'lifepillar/vim-colortemplate'
-Plug 'LukeGoodsell/nextflow-vim'
-Plug 'psf/black', {'branch': 'stable'}
+" Vim itself {{{2
+Plug 'tpope/vim-characterize'
+Plug 'tpope/vim-scriptease'
+Plug 'vim-scripts/cmdalias.vim'
+
+" }}}2
 
 call plug#end()
+filetype plugin indent on
 
-" markdown {{{2
-let g:markdown_folding = 1
+" Reading and writing files {{{1
+" =========================
+" Anything that affects how files are found, loaded, or saved, e.g. encodings, 
+" backups, the working directory.
 
-" rust {{{2
-let g:rust_fold = 2
+set encoding=utf-8
+set fileformat=unix
+set fileformats=unix
+set nobackup
+set autoread
+set autowrite
+set wildignore=*.swp,*.pyc,*.class
+
+" Make the working directory follow the current file, e.g. so that `:e` is 
+" relative to that file.
+augroup vimrc
+  autocmd!
+  autocmd BufEnter * lcd %:p:h
+augroup END
+
+" Typing and formatting text {{{1
+" ==========================
+" Anything that affects what gets saved in the file, e.g. indentation, hard 
+" wrapping, completion, spelling.
+
+set backspace=indent,eol,start
+set cpoptions+=I
+
+set autoindent
+set expandtab
+set shiftwidth=2
+set softtabstop=2
+set tabstop=2
+
+set textwidth=79
+set formatoptions=t,croq,wnl
+let &formatlistpat='^\s*\[\?\([0-9]\+\|[a-z]\|[iv]\+\)[\].:)}]\s\+\|^\s*[-*]#\?\s\+\|^\.\.\s\|^\s*\[[Xx ]\]\s'
 
 " Use popups instead of preview windows.
 " Commented this out because it doesn't work with nvim...
 "set previewpopup=height:10,width:60
 set completeopt-=preview
 
-" nestedtext {{{2
-
-let g:nestedtext_folding = 1
-
-" FastFold {{{2
-let g:fastfold_minlines = 0
-
-function! ZoteroCite()
-  " pick a format based on the filetype (customize at will)
-  let format = &filetype =~ '.*tex' ? 'biblatex' : 'pandoc'
-  let api_call = 'http://127.0.0.1:23119/better-bibtex/cayw?format='.format.'&brackets=1'
-  let ref = system('curl -s '.shellescape(api_call))
-  return ref
-endfunction
-
-map zx <Esc>:set fdm=expr<CR>:syn enable<CR>
-noremap <leader>z "=ZoteroCite()<CR>p
-inoremap <C-z> <C-r>=ZoteroCite()<CR>
-
-" solarized_kbk {{{2
-colorscheme solarized8_kbk
-
-" css {{{2
-
-augroup VimCSS3Syntax
-  autocmd!
-  autocmd FileType css setlocal iskeyword+=-
-augroup END
-
-" coiled-snake {{{2
-
-function! g:CoiledSnakeConfigureFold(fold)
-    if a:fold.type == 'struct'
-        let a:fold.max_indent = -1
-        let a:fold.max_level = -1
-
-        if a:fold.indent == 0
-            let a:fold.min_lines = 2
-        elseif a:fold.opening_line.text =~# '\(byoc\|appcli\).*param\|__config__\|group_by\|merge_by\|assert'
-            let a:fold.min_lines = 2
-        endif
-    endif
-endfunction
-
-" FSwitch {{{2
-" These rules used to be set automatically by the plugin, but were removed from 
-" more recent versions of the plugin for some reason.
-augroup fswitch_au_group_kbk
-    au!
-    au BufEnter *.c        let b:fswitchdst = 'h'       | let b:fswitchlocs = 'reg:/src/include/ reg:|src|include/**| ifrel:|/src/|../include|'
-    au BufEnter *.cc       let b:fswitchdst = 'hh'      | let b:fswitchlocs = 'reg:/src/include/ reg:|src|include/**| ifrel:|/src/|../include|'
-    au BufEnter *.cpp      let b:fswitchdst = 'hpp h'   | let b:fswitchlocs = 'reg:/src/include/ reg:|src|include/**| ifrel:|/src/|../include|'
-    au BufEnter *.cxx      let b:fswitchdst = 'hxx'     | let b:fswitchlocs = 'reg:/src/include/ reg:|src|include/**| ifrel:|/src/|../include|'
-    au BufEnter *.C        let b:fswitchdst = 'H'       | let b:fswitchlocs = 'reg:/src/include/ reg:|src|include/**| ifrel:|/src/|../include|'
-    au BufEnter *.m        let b:fswitchdst = 'h'       | let b:fswitchlocs = 'reg:/src/include/ reg:|src|include/**| ifrel:|/src/|../include|'
-    au BufEnter *.h        let b:fswitchdst = 'c cpp m' | let b:fswitchlocs = 'reg:/include/src/ reg:/include.*/src/ ifrel:|/include/|../src|'
-    au BufEnter *.hh       let b:fswitchdst = 'cc'      | let b:fswitchlocs = 'reg:/include/src/ reg:/include.*/src/ ifrel:|/include/|../src|'
-    au BufEnter *.hpp      let b:fswitchdst = 'cpp'     | let b:fswitchlocs = 'reg:/include/src/ reg:/include.*/src/ ifrel:|/include/|../src|'
-    au BufEnter *.hxx      let b:fswitchdst = 'cxx'     | let b:fswitchlocs = 'reg:/include/src/ reg:/include.*/src/ ifrel:|/include/|../src|'
-    au BufEnter *.H        let b:fswitchdst = 'C'       | let b:fswitchlocs = 'reg:/include/src/ reg:/include.*/src/ ifrel:|/include/|../src|'
-
-    au BufEnter test_*.py  let b:fswitchdst = 'nt'      | let b:fswitchlocs = '.'
-    au BufEnter test_*.nt  let b:fswitchdst = 'py'      | let b:fswitchlocs = '.'
-augroup END
-
-" autoswap {{{2
-set title titlestring=
-
-" markdown {{{2
-
-command! MD %!mdformat - --wrap 72
-
-" misc {{{2
-autocmd FileType colortemplate set mouse+=a
-
-let g:sh_fold_enabled = 3
-autocmd FileType sh set foldmethod=syntax
-
-" Use a backtick to put a selection inside an ReST inline pre-formatted tag.
-let g:surround_96 = "`\r`"
-let g:javascript_plugin_jsdoc = 1
-let NERDTreeQuitOnOpen=1
-let NERDTreeShowHidden=1
-let NERDTreeIgnore = ['\.pyc$']
-let r_syntax_folding = 1
-let python_no_builtin_highlight = 1
-let vim_markdown_preview_github=1
-let g:templates_directory = split(&runtimepath, ',')[0] . '/templates'
-let g:templates_global_name_prefix = 'template'
-
-" }}}2
-
-" General Options {{{1
-" ===============
-set nobackup
-set wildignore=*.swp,*.pyc,*.class
-set nocompatible
-set cpoptions+=I
-set autoread
-set autowrite
-set fileformat=unix
-set fileformats=unix
 set nospell
-set spelllang=en_us
 set spellcapcheck=''
-set encoding=utf-8
-set listchars=tab:→\ ,trail:·
+set spelllang=en_us
+
+" Searching and replacing {{{1
+" =======================
+" Anything that affects `/`, `?`, or `:s`.
+
+set gdefault
 set ignorecase
 set smartcase
-set termguicolors
-
-command! Rc source $MYVIMRC
-
-" Not sure what this does...
-autocmd BufEnter * lcd %:p:h
-
-" Text Editing {{{1
-" ============
-filetype plugin indent on
-
-" Get word wrapping to work nicely.
-set display+=lastline
-
-autocmd FileType c,cpp set comments^=:///
-autocmd FileType c,cpp set comments^=://!
-
-command! R 0r
-
-" Text Formatting {{{1
-" ===============
-set backspace=indent,eol,start
-set formatoptions=t,croq,wnl
-set shortmess+=I
-set textwidth=79
-set nowrap
-set linebreak
-set nonumber
-set breakindent
-set breakindentopt=sbr,shift:4
-set showbreak=→\ 
-
-set tabstop=2
-set softtabstop=2
-set shiftwidth=2
-set autoindent
-set expandtab
-
-let &formatlistpat='^\s*\[\?\([0-9]\+\|[a-z]\|[iv]\+\)[\].:)}]\s\+\|^\s*[-*]#\?\s\+\|^\.\.\s\|^\s*\[[Xx ]\]\s'
-
-autocmd FileType gitcommit set textwidth=72
-
-" Text Searching {{{1
-" ==============
-set gdefault
 set incsearch
 set nohlsearch
 
-" User Interface {{{1
-" ==============
-set mouse=
-set mousehide
-set guioptions=ic
-set guifont=Monospace\ 10
-set laststatus=2
-set showcmd
-set ruler
+" Appearance {{{1
+" ==========
+" Anything that only affects what's on the screen, or how to interact with it, 
+" e.g. colors, soft wrapping, folding, the status line, the mouse.
 
+set laststatus=2
+set listchars=tab:→\ ,trail:·
+set nonumber
+set ruler
+set shortmess+=I
+set showcmd
+
+" Soft wrapping
+set nowrap
+set linebreak
+set breakindent
+set breakindentopt=sbr,shift:4
+set showbreak=→\ 
+set display+=lastline
+
+" Folding
 set foldmethod=marker
+
+" Scrolling
+set lazyredraw
 set scrolloff=0
 set sidescroll=0
 set sidescrolloff=0
-set lazyredraw
 
+" Mouse and GUI
+set mouse=
+set mousehide
+set guifont=Monospace\ 10
+set guioptions=ic
+
+" Options for the syntax files that come with vim
+let g:sh_fold_enabled = 3
+let r_syntax_folding = 1
+let python_no_builtin_highlight = 1
+
+" Colors.  The color scheme has to come after the options that affect it.
+set t_Co=256
+set termguicolors
 if has('gui_running')
   set background=light
 else
   set background=dark
 endif
-set t_Co=256
-
+colorscheme solarized8_kbk
 syntax enable
+
+" Custom commands {{{1
+" ===============
+command! Rc source $MYVIMRC
+command! R 0r
+command! MD %!mdformat - --wrap 72
 
 " Don't actually write the buffer if nothing has changed.
 fun! SetupCommandAlias(from, to)

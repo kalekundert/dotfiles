@@ -1,17 +1,17 @@
 " Use tabs instead of spaces and set the tabstop to 2.
-set tabstop=2
-set softtabstop=0
-set shiftwidth=2
-set noexpandtab
+setlocal tabstop=2
+setlocal softtabstop=0
+setlocal shiftwidth=2
+setlocal noexpandtab
 
 " Enable sophisticated text editing within comments.
-set spell
-set formatoptions+=a
+setlocal spell
+setlocal formatoptions+=a
 
 " Use the structure of the code to create folds.
-set foldmethod=expr
-set foldexpr=CppFoldExpressionCaller()
-set foldtext=CppFoldTextCaller()
+setlocal foldmethod=expr
+setlocal foldexpr=CppFoldExpressionCaller()
+setlocal foldtext=CppFoldTextCaller()
 
 function! CppFoldExpression(lnum)  " {{{1
 

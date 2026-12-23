@@ -1,1 +1,1 @@
-set fo+=a
+setlocal fo+=a

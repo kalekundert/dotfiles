@@ -7,7 +7,7 @@
 "endif
 let main_syntax = 'pymol'
 
-set iskeyword=@,48-57,_,192-255,.
+setlocal iskeyword=@,48-57,_,192-255,.
 
 syntax match   pymolIdentifier  "[a-zA-Z0-9().]"
 syntax keyword pymolCommand     load save delete quit center turn move clip rock show hide enable disable reset refresh rebuild zoom origin orient view get_view set_view mplay mstop mset mdo mpng mmatrix frame rewind middle ending forward backward png mpng ray isomesh isodot cls viewport splash select mask set button alter alter_state create replace remove h_fill remove_picked edit bond unbond h_add fuse undo redo protect cycle_valence attach fit rms rms_cur pair_fit intra_fit intra_rms intra_rms_cur color set_color help commands dist stereo symexp @ run alias extend load save delete quit turn move clip rock show hide enable disable reset refresh rebuild zoom origin orient view get_view set_view mplay mstop mset mdo mpng mmatrix frame rewind middle ending forward backward png mpng ray isomesh isodot cls viewport splash select mask set button alter alter_state create replace remove h_fill remove_picked edit bond unbond h_add fuse undo redo protect cycle_valence attach fit rms rms_cur pair_fit intra_fit intra_rms intra_rms_cur color set_color help commands dist stereo symexp @ run alias extend rotate util.cbab util.cbac util.cbag util.cbak util.cbam util.cbao util.cbap util.cbas util.cbaw util.cbay util.cbc util.chainbow util.cnc util.colors util.rainbow util.ss bg_color
