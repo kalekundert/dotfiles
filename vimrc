@@ -74,6 +74,9 @@ Plug 'psf/black', {'branch': 'stable'}
 
 call plug#end()
 
+" markdown {{{2
+let g:markdown_folding = 1
+
 " rust {{{2
 let g:rust_fold = 2
 
@@ -187,6 +190,10 @@ augroup END
 
 " autoswap {{{2
 set title titlestring=
+
+" markdown {{{2
+
+command! MD %!mdformat - --wrap 72
 
 " misc {{{2
 "map <Tab> :NERDTreeToggle<CR>
