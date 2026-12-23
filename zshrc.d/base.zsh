@@ -230,17 +230,42 @@ alias grv='git remote -vv'
 alias wgs='watch --color -n 0.1 git -c color.status=always status'
 
 function gda () {
-  git diff $1
+  # With no arguments, review every changed file.  Directories expand to the
+  # changed files they contain.
+  local files=(${(f)"$(git diff --name-only --relative -- "$@")"})
+  local f REPLY
 
-  read "REPLY?Add $1 [Y/p/n]: "
-  if [[ $REPLY =~ '^[Yy]?$' ]]; then
-    echo "git add $1"
-    git add $1
-  elif [[ $REPLY =~ '^[Pp]$' ]]; then
-    git add -p $1
-  else
-    echo "abort"
+  if (( ${#files} == 0 )); then
+    echo "no changes"
+    return
   fi
+
+  for f in $files; do
+    while true; do
+      git diff -- "$f"
+
+      read "REPLY?Add $f [Y/p/n/e/r/q]: "
+      if [[ $REPLY =~ '^[Yy]?$' ]]; then
+        echo "git add $f"
+        git add -- "$f"
+        break
+      elif [[ $REPLY =~ '^[Pp]$' ]]; then
+        git add -p -- "$f"
+        break
+      elif [[ $REPLY =~ '^[Ee]$' ]]; then
+        ${=EDITOR} -- "$f"
+        continue
+      elif [[ $REPLY =~ '^[Rr]$' ]]; then
+        continue
+      elif [[ $REPLY =~ '^[Qq]$' ]]; then
+        echo "quit"
+        return
+      else
+        echo "skip"
+        break
+      fi
+    done
+  done
 }
 
 function gd1 () {
