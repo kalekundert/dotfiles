@@ -397,3 +397,5 @@ alias nf=nextflow
 alias duckdb='duckdb -readonly'
 alias duckdb!='\duckdb'
 
+# nvidia-smi {{{1
+alias wnv='watch -n 0.2 nvidia-smi'
