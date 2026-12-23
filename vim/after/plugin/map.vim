@@ -19,14 +19,6 @@ nmap \\c <Plug>ChangeCommentary
 let &cpoptions = save_cpo
 
 
-" Nice hotkeys that mimic my shell aliases for vim-fugitive
-nnoremap gs :Gstatus
-nnoremap gd :Gdiff
-nnoremap gc :Gcommit
-
-map <C-E> :NERDTreeToggle<CR>
-nmap <C-s> :FSHere<CR>
-
 " Visual shifting (does not exit Visual mode)
 vnoremap < <gv
 vnoremap > >gv
@@ -54,9 +46,6 @@ noremap '' ''zz
 " Fix misspelled words easily.
 noremap == 1z=
 
-" Easier hotkey for reformatting text.
-"noremap K gq
-
 " Insert the current date with one hotkey.  Note: I wanted to map this to 
 " <C-;>, because that's the hotkey for the same function in spreadsheet 
 " programs, but ; cannot be mapped in vim for arcane reasons.
@@ -71,9 +60,6 @@ digraph el 8467 " Script small L
 digraph -- 8722 " Minus sign
 digraph c$ 162  " Cent sign
 digraph '' 8217 " Right single quotation mark
-
-" I have no idea what this does; I don't think I ever use it.
-map <leader>K v}k:s/ *$/ /<CR>$x<C-O>gq}
 
 " Hotkeys for specifically searching for full words.
 nmap g/ /\<\><Left><Left>
