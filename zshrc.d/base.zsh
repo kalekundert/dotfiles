@@ -370,8 +370,10 @@ export NUMEXPR_MAX_THREADS=$((nproc; echo 16) | sort -n | head -1)
 
 
 # c/c++ {{{1
-export CC=$(which clang)
-export CXX=$(which clang++)
+if command -v clang >/dev/null 2>&1; then
+    export CC=$(command -v clang)
+    export CXX=$(command -v clang++)
+fi
 
 # java {{{1
 alias ja='java -ea'
