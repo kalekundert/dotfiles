@@ -1,3 +1,14 @@
+" Two trailing spaces make a line break in markdown, so trim any run of them 
+" to one space when saving.  One space is kept, so that 'formatoptions' w 
+" still sees the paragraph going on.
+augroup markdown_trailing_spaces
+    autocmd! * <buffer>
+    autocmd BufWritePre <buffer>
+                \ let s:view = winsaveview() |
+                \ keeppatterns silent %s/\S\zs  \+$/ /e |
+                \ call winsaveview(s:view)
+augroup END
+
 " vim-markdown's MarkdownFold() treats the closing '---' of a YAML front
 " matter block as a setext-style level 2 heading underline, which creates a
 " bogus fold.  Work around this by excluding the front matter from folding.
