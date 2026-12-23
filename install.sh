@@ -28,3 +28,26 @@ ln -sf $SRC/gitignore ~/.gitignore
 ln -sf $SRC/gitconfig ~/.gitconfig
 ln -sf $SRC/inputrc ~/.inputrc
 ln -sf $SRC/pythonrc ~/.pythonrc
+
+if [ ! -e ~/.gitconfig.local ]; then
+    cat <<'EOF'
+
+ACTION REQUIRED: ~/.gitconfig.local doesn't exist.
+
+This file specifies the key used to sign git commits on this machine.  Until 
+you create it, `git commit` will fail.  To sign with an SSH key:
+
+    [user]
+        signingkey = ~/.ssh/id_ed25519.pub
+    [gpg]
+        format = ssh
+
+To sign with a GPG key:
+
+    [user]
+        signingkey = <key id>
+
+Either way, add the public key to GitHub: https://github.com/settings/keys
+(For SSH, choose "Signing Key" as the key type.)
+EOF
+fi

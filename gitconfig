@@ -3,7 +3,6 @@
 [user]
 	name = Kale Kundert
 	email = kale@thekunderts.net
-	signingkey = D17CAFAE
 [core]
 	excludesFile = ~/.gitignore
   whitespace = -trailing-space
@@ -56,3 +55,8 @@
 	defaultBranch = master
 [credential]
 	helper = libsecret
+
+# Settings that differ between machines, e.g. `user.signingkey`.  This file 
+# isn't part of the dotfiles repository; see `install.sh`.
+[include]
+	path = ~/.gitconfig.local
