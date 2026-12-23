@@ -15,14 +15,8 @@ call plug#begin()
 
 " Personal
 call s:PlugLocal('vim-coiled-snake-heavy-duty')
-call s:PlugLocal('vim-python-tweaks')
 call s:PlugLocal('vim-nestedtext')
-call s:PlugLocal('vim-cpp-fold')
-call s:PlugLocal('vim-rst-fold')
-call s:PlugLocal('vim-toml-fold')
 call s:PlugLocal('vim-prima-facie')
-call s:PlugLocal('vim-colo-hardcopy')
-call s:PlugLocal('vim-solarized8-kbk')
 
 " Essential
 Plug 'vim-scripts/FSwitch'
