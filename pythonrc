@@ -32,6 +32,9 @@ s = {1, 2, 3}
 def v(*args):
     return np.array(args)
 
+def M(*shape):
+    return np.arange(np.prod(shape)).reshape(shape)
+
 try:
     from lazyasd import lazyobject
     from importlib import import_module
